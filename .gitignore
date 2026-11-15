@@ -1,0 +1,9 @@
+# Generated files
+build/
+*.pdf
+
+# Keep source assets
+!assets/*.pdf
+
+# macOS metadata
+.DS_Store
