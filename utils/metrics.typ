@@ -8,8 +8,13 @@
 
 // Graduate rules use Word/PDF points; undergraduate metrics follow thesisuestc.
 #let typography(config) = if config.doctype == "bachelor" {
-  (unit: texpt, baseline: body-baseline, top: body-top, bottom: body-bottom,
-    caption: small-baseline)
+  (
+    unit: texpt,
+    baseline: body-baseline,
+    top: body-top,
+    bottom: body-bottom,
+    caption: small-baseline,
+  )
 } else {
   (unit: 1pt, baseline: 20pt, top: 16.1pt, bottom: 3.9pt, caption: 12.6pt)
 }

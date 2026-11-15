@@ -15,8 +15,13 @@
 
 // Bind settings once; all page functions share this configuration.
 #let documentclass(
-  doctype: "master", degree: "academic", anonymous: false, twoside: false,
-  font-set: "auto", fonts: (:), info: (:),
+  doctype: "master",
+  degree: "academic",
+  anonymous: false,
+  twoside: false,
+  font-set: "auto",
+  fonts: (:),
+  info: (:),
   bibliography-style: "uestc",
 ) = {
   let config = configure(doctype, degree, anonymous, twoside, info)
@@ -34,15 +39,28 @@
         }
       }
     },
-    declaration: (enabled: doctype != "bachelor") => if enabled and not anonymous {
+    declaration: (enabled: doctype != "bachelor") => if enabled
+      and not anonymous {
       cover-page(config, declaration())
     },
     frontmatter: body => frontmatter(config, body),
     mainmatter: body => mainmatter(config, body),
-    abstract: (body, keywords: ()) => abstract-page(config, body, keywords: keywords),
-    abstract-en: (body, keywords: ()) => abstract-page(config, body, keywords: keywords, english: true),
-    contents: contents.with(config), figure-list: figure-list.with(config), table-list: table-list.with(config),
-    figure: thesis-figure, table: thesis-table,
+    abstract: (body, keywords: ()) => abstract-page(
+      config,
+      body,
+      keywords: keywords,
+    ),
+    abstract-en: (body, keywords: ()) => abstract-page(
+      config,
+      body,
+      keywords: keywords,
+      english: true,
+    ),
+    contents: contents.with(config),
+    figure-list: figure-list.with(config),
+    table-list: table-list.with(config),
+    figure: thesis-figure,
+    table: thesis-table,
     three-line-table: (..args) => three-line-table(doctype: doctype, ..args),
     bibliography: body => {
       heading(level: 1, numbering: none, supplement: [参考文献])[参考文献]
@@ -54,10 +72,15 @@
       body
     },
     achievements: body => if not anonymous {
-      heading(level: 1, numbering: none)[攻读#(config.labels.name)学位期间取得的成果]
+      heading(
+        level: 1,
+        numbering: none,
+      )[攻读#(config.labels.name)学位期间取得的成果]
       body
     },
-    identity: (body, replacement: [（匿名评审中隐去）]) => if anonymous { replacement } else { body },
+    identity: (body, replacement: [（匿名评审中隐去）]) => if anonymous {
+      replacement
+    } else { body },
     zihao: zihao,
   )
 }

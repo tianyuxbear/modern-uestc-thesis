@@ -2,32 +2,58 @@
 
 // 修改 default 值，或在编译时通过 --input key=value 覆盖。
 #let thesis = documentclass(
-  doctype: sys.inputs.at("doctype", default: "master"), // bachelor | master | doctor
-  degree: sys.inputs.at("degree", default: "academic"), // academic | professional
+  doctype: sys.inputs.at(
+    "doctype",
+    default: "master",
+  ), // bachelor | master | doctor
+  degree: sys.inputs.at(
+    "degree",
+    default: "academic",
+  ), // academic | professional
   anonymous: sys.inputs.at("anonymous", default: "false") == "true",
   twoside: sys.inputs.at("twoside", default: "false") == "true",
-  font-set: sys.inputs.at("font-set", default: "windows"), // windows | mac | linux | auto
+  font-set: sys.inputs.at(
+    "font-set",
+    default: "windows",
+  ), // windows | mac | linux | auto
   bibliography-style: sys.inputs.at("bibliography-style", default: "uestc"),
   // 以下身份信息均为虚构，请在写作时替换。
   info: (
     title: "电子科技大学学位论文模板使用指南",
     title-en: "A Guide to the UESTC Thesis Template",
-    author: "陈知行", author-en: "Zhixing Chen", student-id: "202600000001",
+    author: "陈知行",
+    author-en: "Zhixing Chen",
+    student-id: "202600000001",
     school: "计算机科学与工程学院",
     school-en: "School of Computer Science and Engineering",
-    major: "计算机科学与技术", major-en: "Computer Science and Technology",
-    degree-category: "电子信息", degree-category-en: "Electronic Information",
+    major: "计算机科学与技术",
+    major-en: "Computer Science and Technology",
+    degree-category: "电子信息",
+    degree-category-en: "Electronic Information",
     field: "计算机技术", // 仅专业学位使用，留空可隐藏。
-    supervisor: "李明远", supervisor-title: "教授", supervisor-en: "Prof. Mingyuan Li",
-    supervisor-unit: "电子科技大学", supervisor-city: "成都",
+    supervisor: "李明远",
+    supervisor-title: "教授",
+    supervisor-en: "Prof. Mingyuan Li",
+    supervisor-unit: "电子科技大学",
+    supervisor-city: "成都",
     // 无合作导师时填写 ()，最多两位。
     co-supervisors: (
-      (name: "王静", title: "教授", unit: "电子科技大学", city: "成都", en: "Prof. Jing Wang"),
+      (
+        name: "王静",
+        title: "教授",
+        unit: "电子科技大学",
+        city: "成都",
+        en: "Prof. Jing Wang",
+      ),
     ),
-    clc: "TP391", udc: "004", secrecy: "公开",
+    clc: "TP391",
+    udc: "004",
+    secrecy: "公开",
     submit-date: datetime(year: 2026, month: 3, day: 20),
-    defend-date: "2026年5月20日", confer-date: "2026年6月",
-    chairman: "周文清", reviewers: ("刘思远", "赵云舒"),
+    defend-date: "2026年5月20日",
+    confer-date: "2026年6月",
+    chairman: "周文清",
+    reviewers: ("刘思远", "赵云舒"),
   ),
 )
 
@@ -41,7 +67,9 @@
 
     正文按照实际写作流程组织：首先介绍文件分工、学位选择和封面信息，然后说明论文结构、标题、段落、列表与脚注，接着演示双语图表、数学公式、交叉引用和参考文献，最后给出编译检查与提交步骤。附录补充独立编号示例和常用接口速查。文中的身份信息与示例数据均用于展示排版，使用时应替换为论文的真实内容。
   ]
-  #(thesis.abstract-en)(keywords: ("Thesis", "Typst", "Template Guide", "Automatic Numbering"))[
+  #(thesis.abstract-en)(
+    keywords: ("Thesis", "Typst", "Template Guide", "Automatic Numbering"),
+  )[
     This document is a user guide presented in the form of a thesis. By reading the compiled PDF alongside its source, readers can learn how to configure, write, and compile a document with modern-uestc-thesis. The guide covers undergraduate theses, academic and professional master's theses, and doctoral dissertations, together with anonymous review and double-sided printing.
 
     The chapters follow a writing workflow: project files, degree selection, and cover information come first, followed by document structure and basic typesetting. Worked examples demonstrate bilingual figures and tables, equations, cross-references, footnotes, and bibliography entries. The final chapter provides compilation and submission checks, while the appendices illustrate separate numbering and summarize the public interface. Personal details and sample data are illustrative and should be replaced before submission.
@@ -75,11 +103,21 @@
     (thesis.three-line-table)(
       columns: (1.2fr, 1fr, 1fr),
       header: ([论文类型], [`doctype`], [`degree`]),
-      [本科], [`bachelor`], [`academic`],
-      [学术硕士], [`master`], [`academic`],
-      [学术博士], [`doctor`], [`academic`],
-      [专业硕士], [`master`], [`professional`],
-      [专业博士], [`doctor`], [`professional`],
+      [本科],
+      [`bachelor`],
+      [`academic`],
+      [学术硕士],
+      [`master`],
+      [`academic`],
+      [学术博士],
+      [`doctor`],
+      [`academic`],
+      [专业硕士],
+      [`master`],
+      [`professional`],
+      [专业博士],
+      [`doctor`],
+      [`professional`],
     ),
     caption: [论文类型与配置组合],
     caption-en: [Degree types and configuration values],
@@ -209,9 +247,15 @@
     (thesis.three-line-table)(
       columns: (1fr, 1fr, 1fr),
       header: ([方案], [耗时 / s], [样本数]),
-      [方案 A], [1.25], [100],
-      [方案 B], [0.96], [100],
-      [方案 C], [0.82], [100],
+      [方案 A],
+      [1.25],
+      [100],
+      [方案 B],
+      [0.96],
+      [100],
+      [方案 C],
+      [0.82],
+      [100],
     ),
     caption: [示例数据及其单位],
     caption-en: [Illustrative data with units],
@@ -236,8 +280,10 @@
 
   $ overline(x) = 1 / n sum_(i=1)^n x_i $ <eq:mean>
 
-  $ L(theta) &= 1 / n sum_(i=1)^n (y_i - f_theta(x_i))^2 \
-    theta_(t+1) &= theta_t - eta nabla L(theta_t) $ <eq:update>
+  $
+    L(theta) &= 1 / n sum_(i=1)^n (y_i - f_theta(x_i))^2 \
+    theta_(t+1) &= theta_t - eta nabla L(theta_t)
+  $ <eq:update>
 
   @eq:mean 给出均值，@eq:update 演示多行公式：`&` 指定对齐位置，反斜线换行。公式后写 `<eq:mean>`，正文用 `@eq:mean` 引用。
 
@@ -284,7 +330,9 @@
   @fig:checks 直接用 Typst 的 `grid` 与 `block` 绘制，说明 `thesis.figure` 也可以包裹原生绘图内容。它与 @fig:workflow 使用不同的章号，无需手动重置计数器。
   #(thesis.figure)(
     grid(
-      columns: (1fr, auto, 1fr, auto, 1fr), column-gutter: 8pt, align: horizon,
+      columns: (1fr, auto, 1fr, auto, 1fr),
+      column-gutter: 8pt,
+      align: horizon,
       block(width: 100%, inset: 10pt, stroke: 0.5pt)[#align(center)[修改内容]],
       [→],
       block(width: 100%, inset: 10pt, stroke: 0.5pt)[#align(center)[编译预览]],
@@ -331,9 +379,15 @@
       (thesis.three-line-table)(
         columns: (1fr, 1fr, 1fr),
         header: ([$n$], [逐项相加], [公式结果]),
-        [3], [$1 + 2 + 3$], [6],
-        [4], [$1 + 2 + 3 + 4$], [10],
-        [5], [$1 + 2 + 3 + 4 + 5$], [15],
+        [3],
+        [$1 + 2 + 3$],
+        [6],
+        [4],
+        [$1 + 2 + 3 + 4$],
+        [10],
+        [5],
+        [$1 + 2 + 3 + 4 + 5$],
+        [15],
       ),
       caption: [等差数列求和示例],
       caption-en: [Examples of arithmetic sums],
@@ -357,19 +411,32 @@
       (thesis.three-line-table)(
         columns: (1fr, 1fr),
         header: ([接口], [用途]),
-        [`doc`], [全文样式],
-        [`cover`、`declaration`], [封面、扉页与声明],
-        [`frontmatter`、`mainmatter`], [前置部分与正文的分页和页码],
-        [`abstract`、`abstract-en`], [中英文摘要与关键词],
-        [`contents`], [章节目录，可设置深度],
-        [`figure-list`、`table-list`], [自动图表目录],
-        [`figure`、`table`], [图表标题、编号与引用],
-        [`three-line-table`], [三线表内容],
-        [`bibliography`], [参考文献标题与版式],
-        [`appendix`], [附录字母章号],
-        [`acknowledgements`、`achievements`], [致谢与成果页，盲审时省略],
-        [`identity`], [正文身份信息的替换],
-        [`zihao`], [中文字号映射],
+        [`doc`],
+        [全文样式],
+        [`cover`、`declaration`],
+        [封面、扉页与声明],
+        [`frontmatter`、`mainmatter`],
+        [前置部分与正文的分页和页码],
+        [`abstract`、`abstract-en`],
+        [中英文摘要与关键词],
+        [`contents`],
+        [章节目录，可设置深度],
+        [`figure-list`、`table-list`],
+        [自动图表目录],
+        [`figure`、`table`],
+        [图表标题、编号与引用],
+        [`three-line-table`],
+        [三线表内容],
+        [`bibliography`],
+        [参考文献标题与版式],
+        [`appendix`],
+        [附录字母章号],
+        [`acknowledgements`、`achievements`],
+        [致谢与成果页，盲审时省略],
+        [`identity`],
+        [正文身份信息的替换],
+        [`zihao`],
+        [中文字号映射],
       ),
       caption: [模板公开接口速查],
       label: <tab:api>,
