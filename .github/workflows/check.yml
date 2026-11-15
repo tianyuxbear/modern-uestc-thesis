@@ -1,0 +1,40 @@
+name: Compile
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: '0.15.1'
+      - name: Install fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-liberation fonts-dejavu-core
+      - name: Compile examples
+        run: |
+          mkdir -p build
+          for doctype in bachelor master doctor; do
+            for degree in academic professional; do
+              [[ "$doctype:$degree" == bachelor:professional ]] && continue
+              for anonymous in false true; do
+                for twoside in false true; do
+                  output="build/$doctype-$degree-$anonymous-$twoside.pdf"
+                  typst compile --root . --input font-set=linux \
+                    --input doctype="$doctype" --input degree="$degree" \
+                    --input anonymous="$anonymous" --input twoside="$twoside" \
+                    template/thesis.typ "$output"
+                done
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examples
+          path: build/*.pdf
