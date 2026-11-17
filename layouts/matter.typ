@@ -55,13 +55,50 @@
   pagebreak(weak: true)
 }
 
+// Anchor the counter snapshot before heading-induced page breaks.
+#let local-headings(body) = {
+  metadata("uestc-heading-scope")
+  context {
+    let start = query(
+      selector(metadata.where(value: "uestc-heading-scope")).before(here()),
+    )
+      .last()
+      .location()
+    let saved = counter(heading).at(start)
+    counter(heading).update(0)
+    body
+    counter(heading).update(saved)
+  }
+}
+
 #let appendix(config, body) = {
-  counter(heading).update(0)
   set heading(numbering: appendix-number, supplement: [附录])
   set text(
     size: if config.doctype == "bachelor" {
       12 * typography(config).unit
     } else { 10.5pt },
   )
-  body
+  local-headings(body)
+}
+
+#let translation(body, original: false) = {
+  let title = if original { [外文资料原文] } else { [外文资料译文] }
+  heading(
+    level: 1,
+    numbering: none,
+    supplement: title,
+    title,
+  )
+  if original {
+    pagebreak()
+    set page(margin: 0pt, header: none, footer: none)
+    body
+    pagebreak()
+  } else {
+    set heading(
+      numbering: (..nums) => nums.pos().slice(1).map(str).join("."),
+      outlined: false,
+    )
+    local-headings(body)
+  }
 }

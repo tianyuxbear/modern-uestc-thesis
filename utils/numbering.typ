@@ -17,9 +17,11 @@
   let loc = element.location()
   let chapters = query(
     selector(heading.where(level: 1)).before(loc),
-  ).filter(h => h.numbering != none)
+  ).filter(h => h.numbering != none or h.supplement == [外文资料译文])
   let chapter = if chapters.len() > 0 { chapters.last() } else { none }
-  let prefix = if chapter == none { "0" } else {
+  let prefix = if chapter == none { "0" } else if chapter.numbering == none {
+    none
+  } else {
     let n = counter(heading).at(chapter.location()).first()
     if chapter.supplement == [附录] { numbering(appendix-style, n) } else {
       str(n)
@@ -34,7 +36,9 @@
   let items = query(within.before(loc, inclusive: true)).filter(e => (
     e.numbering != none
   ))
-  prefix + "-" + str(items.len())
+  if prefix == none { str(items.len()) } else {
+    prefix + "-" + str(items.len())
+  }
 }
 
 #let numbered-objects(config, body) = {
@@ -48,10 +52,17 @@
     ))
     local-number(items.first())
   }
-  set figure(numbering: n => resolve(image, n), supplement: [图])
+  show figure.where(kind: image): set figure(
+    numbering: resolve.with(image),
+    supplement: [图],
+  )
   show figure.where(kind: table): set figure(
-    numbering: n => resolve(table, n),
+    numbering: resolve.with(table),
     supplement: [表],
+  )
+  show figure.where(kind: raw): set figure(
+    numbering: resolve.with(raw),
+    supplement: [代码],
   )
   set math.equation(
     numbering: n => context {
@@ -63,7 +74,7 @@
     },
     supplement: [式],
   )
-  // Leave page references to Typst; only object references need chapter numbers.
+  // Preserve supplements and custom numbering; leave page references to Typst.
   show ref.where(form: "normal"): it => {
     let target = it.element
     if (
@@ -78,13 +89,11 @@
       let prefix = if supplement == none or supplement == [] { [] } else {
         [#supplement#h(0.25em)]
       }
-      let number = local-number(target)
-      link(
-        it.target,
-        [#prefix#if target.func() == math.equation { [(#number)] } else {
-            number
-          }],
-      )
+      let count = if target.func() == figure { target.counter } else {
+        counter(math.equation)
+      }
+      let number = numbering(target.numbering, ..count.at(target.location()))
+      link(it.target, [#prefix#number])
     } else if (
       target != none and target.func() == heading and it.supplement == auto
     ) {

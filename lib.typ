@@ -2,8 +2,9 @@
 #import "utils/style.typ": resolve-fonts, zihao
 #import "utils/figures.typ": thesis-figure, thesis-table, three-line-table
 #import "utils/bibliography.typ": references
+#import "utils/listings.typ": listing
 #import "layouts/document.typ": document-layout
-#import "layouts/matter.typ": frontmatter, mainmatter, appendix
+#import "layouts/matter.typ": frontmatter, mainmatter, appendix, translation
 #import "layouts/cover.typ": cover-page
 #import "layouts/anonymous.typ": anonymous-cover
 #import "pages/cover-zh.typ": chinese-cover
@@ -13,7 +14,7 @@
 #import "pages/abstract.typ": abstract-page
 #import "pages/contents.typ": contents, figure-list, table-list
 
-// Bind settings once; all page functions share this configuration.
+// Share configuration across all page functions.
 #let documentclass(
   doctype: "master",
   degree: "academic",
@@ -27,7 +28,7 @@
   let config = configure(doctype, degree, anonymous, twoside, info)
   let fonts = resolve-fonts(font-set, fonts)
   (
-    doc: body => document-layout(config, fonts, bibliography-style, body),
+    doc: document-layout.with(config, fonts, bibliography-style),
     cover: () => {
       if anonymous {
         cover-page(config, anonymous-cover(config))
@@ -43,30 +44,24 @@
       and not anonymous {
       cover-page(config, declaration())
     },
-    frontmatter: body => frontmatter(config, body),
-    mainmatter: body => mainmatter(config, body),
-    abstract: (body, keywords: ()) => abstract-page(
-      config,
-      body,
-      keywords: keywords,
-    ),
-    abstract-en: (body, keywords: ()) => abstract-page(
-      config,
-      body,
-      keywords: keywords,
-      english: true,
-    ),
+    frontmatter: frontmatter.with(config),
+    mainmatter: mainmatter.with(config),
+    abstract: abstract-page.with(config),
+    abstract-en: abstract-page.with(config, english: true),
     contents: contents.with(config),
     figure-list: figure-list.with(config),
     table-list: table-list.with(config),
     figure: thesis-figure,
     table: thesis-table,
-    three-line-table: (..args) => three-line-table(doctype: doctype, ..args),
+    three-line-table: three-line-table.with(doctype: doctype),
+    listing: listing.with(config, fonts),
     bibliography: body => {
       heading(level: 1, numbering: none, supplement: [参考文献])[参考文献]
       references(config, body)
     },
     appendix: appendix.with(config),
+    translation: translation,
+    translation-original: translation.with(original: true),
     acknowledgements: body => if not anonymous {
       heading(level: 1, numbering: none)[致　谢]
       body
