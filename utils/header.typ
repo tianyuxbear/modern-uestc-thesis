@@ -22,9 +22,9 @@
   }
   align(
     center,
-    if not front
-      and (config.twoside or config.doctype != "bachelor")
-      and calc.even(counter(page).get().first()) { config.labels.header } else {
+    if not front and calc.even(counter(page).get().first()) {
+      config.labels.header
+    } else {
       current
     },
   )

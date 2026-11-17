@@ -13,16 +13,18 @@
   set text(lang: if english { "en" } else { "zh" })
   body
   v(typography(config).baseline)
-  // Locate the keyword paragraph before deciding whether to insert a blank verso.
+  // Anchor the last line for blank-verso detection.
   let end = label("uestc-abstract-end-" + if english { "en" } else { "zh" })
-  let prefix = strong(if english { [Keywords: ] } else { [关键词：] })
+  let prefix = strong(if english { [Keywords:] } else { [关键词：] })
+  let separator = if english { "; " } else { "；" }
   grid(
     columns: (auto, 1fr),
-    column-gutter: 0pt,
+    // Grid cells trim trailing spaces.
+    column-gutter: if english { 0.25em } else { 0pt },
     prefix,
-    par(first-line-indent: 0pt)[#keywords.join(if english { "; " } else {
-        "；"
-      })#metadata("uestc-front-end")#end],
+    par(
+      first-line-indent: 0pt,
+    )[#keywords.join(separator)#metadata("uestc-front-end")#end],
   )
   front-break(config, end)
 }

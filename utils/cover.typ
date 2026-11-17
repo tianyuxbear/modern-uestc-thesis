@@ -20,12 +20,13 @@
   body,
   size: 12pt,
   weight: "regular",
+  bold-stroke: 0.15pt,
   alignment: left,
 ) = {
   set text(size: size, weight: weight, top-edge: 0pt, bottom-edge: 0pt)
   // SimSun and STZhongsong have no bold face; match Word's synthetic bold.
   show regex("\\p{Han}+"): set text(
-    stroke: if weight == "bold" { 0.15pt } else { none },
+    stroke: if weight == "bold" { bold-stroke } else { none },
   )
   form-at(x, y, width, align(alignment, body))
 }

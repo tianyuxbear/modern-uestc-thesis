@@ -114,7 +114,6 @@
     leading: 0pt,
     spacing: 0pt,
   )
-  show figure.caption: it => render-caption(config, it)
   show figure: set text(size: 10.5 * unit)
   show figure: set block(
     above: if graduate { 6pt } else { 9 * unit },
@@ -123,6 +122,9 @@
   show figure.where(kind: table): set block(
     above: if graduate { 12pt } else { 9 * unit },
     below: if graduate { 6pt } else { 9 * unit },
+  )
+  show figure.where(kind: table): set figure(
+    gap: if graduate { 6pt } else { 9 * unit },
   )
   show table: set text(size: 10.5 * unit, top-edge: 0.8em, bottom-edge: -0.2em)
   show table: set par(
@@ -135,7 +137,14 @@
     above: if graduate { 6pt } else { 8 * unit },
     below: if graduate { 6pt } else { 8 * unit },
   )
-  show raw: set text(font: fonts.mono, size: 9pt)
+  show raw: set text(
+    font: fonts.mono,
+    size: if graduate { 9pt } else { 12 * unit },
+  )
+  show figure.caption: it => {
+    show raw: set text(size: 10.5 * unit)
+    render-caption(config, it)
+  }
   show raw.where(block: true): set block(
     inset: 10pt,
     fill: luma(96%),
@@ -146,5 +155,9 @@
   set bibliography(style: bib-style, title: none)
   show: numbered-objects.with(config)
   show: footnotes.with(config)
-  body
+  if graduate { body } else {
+    set list(indent: 19.8 * unit, body-indent: 10.2 * unit, spacing: 0pt)
+    set enum(indent: 15 * unit, body-indent: 6 * unit, spacing: 0pt)
+    body
+  }
 }

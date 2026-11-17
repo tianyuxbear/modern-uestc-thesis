@@ -7,9 +7,10 @@
   let info = config.info
   let bachelor = config.doctype == "bachelor"
   let unit = if bachelor { texpt } else { 1pt }
-  set text(
-    font: mixed-font(fonts, chinese: if bachelor { "cover" } else { "song" }),
+  let form-text = form-text.with(
+    bold-stroke: if bachelor { 0.0217em } else { 0.15pt },
   )
+  set text(font: mixed-font(fonts))
   if info.secrecy != "公开" {
     form-text(360pt, 65pt, 150pt, info.secrecy, size: 10.5pt, alignment: right)
   }
@@ -55,22 +56,30 @@
     size: 16 * unit,
     alignment: center,
   )
-  let logo-size = if bachelor { 154.77pt } else { 141.7pt }
+  let logo-size = if bachelor { 180pt } else { 141.7pt }
   form-at(
     (595.28pt - logo-size) / 2,
-    if bachelor { 333.57pt } else { 320.48pt },
+    if bachelor { 325.95pt } else { 320.48pt },
     logo-size,
-    image("../assets/uestc-logo.pdf", width: logo-size, height: logo-size),
+    image(
+      "../assets/uestc-logo.pdf",
+      width: logo-size,
+      height: if bachelor { auto } else { logo-size },
+    ),
   )
   let title-y = if bachelor { 559.4pt } else { 526.03pt }
   let title-x = if bachelor { 168.73pt } else { 170.18pt }
   let title-width = if bachelor { 314.35pt } else { 297.8pt }
   let title-step = if bachelor { 26.42pt } else { 28.8pt }
+  let title-font = mixed-font(
+    fonts,
+    chinese: if bachelor { "song" } else { "cover" },
+  )
   form-text(
     91.58pt,
     title-y,
     75pt,
-    text(font: mixed-font(fonts, chinese: "cover"))[论文题目],
+    text(font: title-font)[论文题目],
     size: 18 * unit,
     weight: "bold",
   )
@@ -78,7 +87,7 @@
     let rows = wrap-lines(
       info.title,
       title-width,
-      mixed-font(fonts, chinese: "cover"),
+      title-font,
       size: 18 * unit,
     )
     assert(
@@ -90,10 +99,7 @@
         title-x,
         title-y + i * title-step,
         title-width,
-        text(
-          font: mixed-font(fonts, chinese: "cover"),
-          rows.at(i, default: ""),
-        ),
+        text(font: title-font, rows.at(i, default: "")),
         size: 18 * unit,
         weight: "bold",
         alignment: center,
@@ -105,13 +111,23 @@
       )
     }
   }
-  let fields = (
-    (config.labels.major-label, discipline(config)),
-    ([学#h(2em)号], info.student-id),
-    ([作者姓名], info.author),
-    ([指导教师], info.supervisor + "　" + info.supervisor-title),
-    ([学#h(2em)院], info.school),
-  )
+  let fields = if bachelor {
+    (
+      ([学#h(2em)院], info.school),
+      ([专#h(2em)业], info.major),
+      ([学#h(2em)号], info.student-id),
+      ([作者姓名], info.author),
+      ([指导老师], info.supervisor + "　" + info.supervisor-title),
+    )
+  } else {
+    (
+      (config.labels.major-label, discipline(config)),
+      ([学#h(2em)号], info.student-id),
+      ([作者姓名], info.author),
+      ([指导教师], info.supervisor + "　" + info.supervisor-title),
+      ([学#h(2em)院], info.school),
+    )
+  }
   let x = if bachelor { 180.35pt } else { 212.69pt }
   let width = if bachelor { 283.4pt } else { 255.29pt }
   for (i, (name, value)) in fields.enumerate() {
