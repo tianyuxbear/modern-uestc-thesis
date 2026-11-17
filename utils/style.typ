@@ -18,9 +18,9 @@
   bahao: 5pt,
 )
 
-// Explicit presets avoid warnings for missing fallback families.
+// Use the same families on every platform.
 #let font-presets = (
-  windows: (
+  standard: (
     song: "SimSun",
     hei: "SimHei",
     kai: "KaiTi",
@@ -29,16 +29,8 @@
     mono: "Consolas",
     math: "New Computer Modern Math",
   ),
-  mac: (
-    song: "Songti SC",
-    hei: "Heiti SC",
-    kai: "Kaiti SC",
-    cover: "Songti SC",
-    latin: "Times New Roman",
-    mono: "Menlo",
-    math: "New Computer Modern Math",
-  ),
-  linux: (
+  // Open fonts for previews, not submission copies.
+  preview: (
     song: "Noto Serif CJK SC",
     hei: "Noto Sans CJK SC",
     kai: "Noto Serif CJK SC",
@@ -47,30 +39,21 @@
     mono: "DejaVu Sans Mono",
     math: "New Computer Modern Math",
   ),
-  "auto": (
-    song: ("SimSun", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC"),
-    hei: ("SimHei", "Heiti SC", "Noto Sans CJK SC", "Noto Sans SC"),
-    kai: ("KaiTi", "Kaiti SC", "Noto Serif CJK SC"),
-    cover: ("STZhongsong", "Songti SC", "Noto Serif CJK SC"),
-    latin: ("Times New Roman", "Liberation Serif", "New Computer Modern"),
-    mono: ("Consolas", "Menlo", "DejaVu Sans Mono"),
-    math: "New Computer Modern Math",
-  ),
 )
 
 #let font-list(value) = if type(value) == array { value } else { (value,) }
-#let mixed-font(fonts, chinese: "song") = (
-  font-list(fonts.latin) + font-list(fonts.at(chinese))
+#let mixed-font(fonts, chinese: "song", latin: "latin") = (
+  font-list(fonts.at(latin)) + font-list(fonts.at(chinese))
 )
 
 #let resolve-fonts(preset, overrides) = {
   assert(
     preset in font-presets,
-    message: "font-set must be auto, windows, mac or linux",
+    message: "font-set must be standard or preview",
   )
   assert(type(overrides) == dictionary, message: "fonts must be a dictionary")
   for key in overrides.keys() {
-    assert(key in font-presets.at("auto"), message: "Unknown font key: " + key)
+    assert(key in font-presets.standard, message: "Unknown font key: " + key)
   }
   font-presets.at(preset) + overrides
 }

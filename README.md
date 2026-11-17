@@ -9,7 +9,7 @@
 
 ## 快速开始
 
-安装 [Typst](https://github.com/typst/typst#installation) **0.15.0+** 和对应平台的[字体](#字体)。
+安装 [Typst](https://github.com/typst/typst#installation) **0.15.0+** 和[所需字体](#字体)。
 无需 LaTeX 或额外的 Typst 包。
 
 ```sh
@@ -18,14 +18,7 @@ cd uestc-thesis-typst
 typst compile --root . template/thesis.typ
 ```
 
-示例默认使用 Windows 字体预设。macOS 或 Linux 用户选择对应命令：
-
-```sh
-typst compile --root . --input font-set=mac template/thesis.typ
-typst compile --root . --input font-set=linux template/thesis.typ
-```
-
-以上命令均在仓库根目录运行，输出文件为 `template/thesis.pdf`。
+以上命令在仓库根目录运行，输出文件为 `template/thesis.pdf`。
 `--root .` 允许论文导入仓库中的 `lib.typ` 和素材。
 
 将 `compile` 替换为 `watch`，即可在保存修改后自动重新编译。
@@ -53,7 +46,7 @@ typst compile --root . --input font-set=linux template/thesis.typ
 | --- | --- | --- |
 | `anonymous` | `false` | 盲审 |
 | `twoside` | `false` | 双面打印 |
-| `font-set` | `windows` | `windows`、`mac`、`linux` 或 `auto` |
+| `font-set` | `standard` | 统一字体；`preview` 使用开源替代字体预览 |
 | `bibliography-style` | `uestc` | 按学校规范调整的 GB/T 7714—2015 顺序编码样式，也可选 Typst 内置样式 |
 
 例如，生成专业博士盲审稿：
@@ -83,15 +76,47 @@ co-supervisors: (
 
 ### 字体
 
-| 预设 | 主要字体 |
-| --- | --- |
-| `windows` | 宋体、黑体、楷体、华文中宋、Times New Roman、Consolas |
-| `mac` | Songti SC、Heiti SC、Kaiti SC、Times New Roman、Menlo |
-| `linux` | Noto Serif CJK SC、Noto Sans CJK SC、Liberation Serif、DejaVu Sans Mono |
+默认 `font-set: "standard"`，Windows、macOS 和 Linux 均使用以下字体：
 
-请安装所选预设中的字体。`auto` 依次尝试各平台常见字体，可能提示部分字体缺失。
-也可在 `documentclass(...)` 中通过
-`fonts: (song: "Source Han Serif SC", hei: "Source Han Sans SC")` 单独覆盖字体角色。
+| 用途 | 字体角色 | 字体 |
+| --- | --- | --- |
+| 中文正文 | `song` | SimSun（宋体） |
+| 中文标题 | `hei` | SimHei（黑体） |
+| 楷体 | `kai` | KaiTi（楷体） |
+| 研究生封面题名 | `cover` | STZhongsong（华文中宋） |
+| 英文与数字 | `latin` | Times New Roman |
+| 代码中的西文 | `mono` | Consolas |
+| 数学 | `math` | New Computer Modern Math（Typst 自带） |
+
+请在本机安装字体，或通过 `--font-path` 指定字体文件所在目录：
+
+```sh
+typst compile --root . --font-path /path/to/fonts template/thesis.typ
+```
+
+跨平台复现排版时，应使用相同版本的字体文件。仓库不分发上述商业字体，请自行合法取得。
+若编译提示 `unknown font family`，请先补齐字体。
+代码中的中文使用 `song` 字体。
+
+#### 预览与自定义
+
+缺少指定字体时，可安装以下开源字体并选择 `preview`：
+
+| 用途 | 预览字体 |
+| --- | --- |
+| 中文正文、楷体与封面题名 | Noto Serif CJK SC |
+| 中文标题 | Noto Sans CJK SC |
+| 英文与数字 | Liberation Serif |
+| 代码 | DejaVu Sans Mono |
+
+```sh
+typst compile --root . --input font-set=preview template/thesis.typ
+```
+
+CI 使用此模式生成预览，字形与分页可能不同于正式稿。正式提交应使用 `standard` 并补齐字体。
+
+需要自定义时，可在 `documentclass(...)` 中设置
+`fonts: (song: "Source Han Serif SC", hei: "Source Han Sans SC")` 覆盖相应角色。
 
 ### 盲审
 

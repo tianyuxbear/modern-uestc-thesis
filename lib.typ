@@ -20,7 +20,7 @@
   degree: "academic",
   anonymous: false,
   twoside: false,
-  font-set: "auto",
+  font-set: "standard",
   fonts: (:),
   info: (:),
   bibliography-style: "uestc",

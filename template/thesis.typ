@@ -14,8 +14,8 @@
   twoside: sys.inputs.at("twoside", default: "false") == "true",
   font-set: sys.inputs.at(
     "font-set",
-    default: "windows",
-  ), // windows | mac | linux | auto
+    default: "standard",
+  ), // standard | preview
   bibliography-style: sys.inputs.at("bibliography-style", default: "uestc"),
   // 以下身份信息均为虚构，请在写作时替换。
   info: (
@@ -138,13 +138,20 @@
   `submit-date`、`defend-date`、`confer-date` 分别表示提交、答辩和授予学位的日期，支持字符串与 `datetime`，写法见开头配置。分类号 `clc`、`udc`、密级 `secrecy`、答辩主席与评阅人据实填写；非“公开”的密级也会显示在外封面。
 
   == 选择字体
-  `font-set` 可选 `windows`、`mac`、`linux` 或 `auto`。本示例默认使用 Windows 字体；其他平台可添加 `--input font-set=mac` 或 `--input font-set=linux`。预设对应的字体名称见仓库 README，编译前应先安装。
+  默认 `font-set: "standard"` 在所有平台使用同一套字体：中文正文为宋体，标题为黑体，研究生封面题名为华文中宋，英文和数字为 Times New Roman。代码中的西文为 Consolas、中文为宋体，数学使用 Typst 自带的 New Computer Modern Math。
 
-  在 `documentclass(...)` 中添加 `fonts` 可覆盖字体角色。例如，安装思源字体后可填写：
+  请先安装所需字体，或用 `--font-path` 指定字体文件所在目录。跨平台复现排版时，应使用相同版本的字体文件。
+  ```sh
+  typst compile --root . --font-path /path/to/fonts template/thesis.typ
+  ```
+
+  缺少指定字体时，可用 `--input font-set=preview` 预览。该模式使用开源替代字体，供 CI 和日常预览使用；正式提交应切回 `standard` 并补齐字体。
+
+  需要自定义时，在 `documentclass(...)` 中用 `fonts` 覆盖字体角色：
   ```typst
   fonts: (song: "Source Han Serif SC", hei: "Source Han Sans SC"),
   ```
-  其他角色为 `kai`、`cover`、`latin`、`mono`、`math`。`auto` 会尝试常见字体，可能产生缺失警告。更换字体后需检查换行与分页。
+  其他角色为 `kai`、`cover`、`latin`、`mono`、`math`。更换字体后需检查换行与分页。
 
   = 论文结构与页面
   <chap:structure>

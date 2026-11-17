@@ -1,4 +1,5 @@
 #import "metrics.typ": typography
+#import "style.typ": mixed-font
 
 #let listing(config, fonts, body, caption: none, label: none, numbers: true) = {
   let unit = typography(config).unit
@@ -14,7 +15,7 @@
   show raw.where(block: true): it => {
     set align(left)
     set text(
-      font: fonts.mono,
+      font: mixed-font(fonts, latin: "mono"),
       size: size,
       top-edge: baseline - 0.2 * size,
       bottom-edge: -0.2 * size,

@@ -138,7 +138,7 @@
     below: if graduate { 6pt } else { 8 * unit },
   )
   show raw: set text(
-    font: fonts.mono,
+    font: mixed-font(fonts, latin: "mono"),
     size: if graduate { 9pt } else { 12 * unit },
   )
   show figure.caption: it => {
