@@ -1,11 +1,10 @@
-<?xml version='1.0' encoding='utf-8'?>
-<!-- GB/T 7714-2015 numeric, with UESTC name and title capitalization. -->
-<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" name-as-sort-order="all" sort-separator=" " demote-non-dropping-particle="never" initialize-with=" " initialize-with-hyphen="false" page-range-format="expanded" default-locale="zh-CN">
+<!-- Copied from https://github.com/sjtug/modern-sjtu-thesis/blob/main/utils/shanghai-jiao-tong-university.csl -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" name-as-sort-order="all" sort-separator=" " demote-non-dropping-particle="never" initialize-with=" " initialize-with-hyphen="false" page-range-format="expanded" default-locale="zh-CN">
   <info>
     <title>UESTC Thesis (GB/T 7714-2015, numeric)</title>
     <id>https://github.com/tianyuxbear/uestc-thesis-typst</id>
     <link href="https://github.com/tianyuxbear/uestc-thesis-typst" rel="self"/>
-    <link href="http://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric" rel="template"/>
+    <link href="https://github.com/sjtug/modern-sjtu-thesis/blob/main/utils/shanghai-jiao-tong-university.csl" rel="template"/>
     <link href="https://gr.uestc.edu.cn/xiazai/114/3917" rel="documentation"/>
     <link href="https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D8055ED3A7E05397BE0A0AB82A" rel="documentation"/>
     <author>
@@ -21,16 +20,15 @@
     </contributor>
     <category citation-format="numeric"/>
     <category field="generic-base"/>
-    <summary>Adapted from GB/T 7714-2015 for UESTC author and title capitalization.</summary>
-    <updated>2026-11-16T00:00:00+08:00</updated>
+    <summary>SJTU numeric style adapted to UESTC thesis requirements.</summary>
+    <updated>2026-11-17T00:00:00+08:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
-  <!-- Chinese terms and shared ISO-style numeric dates. -->
   <locale xml:lang="zh">
     <date form="text">
-      <date-part name="year" suffix="年" range-delimiter="—"/>
-      <date-part name="month" form="numeric" suffix="月" range-delimiter="—"/>
-      <date-part name="day" suffix="日" range-delimiter="—"/>
+      <date-part name="year" suffix="年" range-delimiter="&#8212;"/>
+      <date-part name="month" form="numeric" suffix="月" range-delimiter="&#8212;"/>
+      <date-part name="day" suffix="日" range-delimiter="&#8212;"/>
     </date>
     <terms>
       <term name="edition" form="short">版</term>
@@ -50,8 +48,8 @@
       <term name="page-range-delimiter">-</term>
     </terms>
   </locale>
+  <!-- Capitalize surnames; use initials without periods. -->
   <macro name="author">
-    <!-- Preserve surname spelling; initials are generated without periods. -->
     <names variable="author">
       <name>
         <name-part name="family" text-case="capitalize-first"/>
@@ -68,12 +66,17 @@
       </substitute>
     </names>
   </macro>
+  <!-- Titles use sentence case; protect proper nouns in the source. -->
   <macro name="title">
-    <!-- Sentence case respects BibTeX-protected names and acronyms. -->
     <group delimiter=", ">
       <group delimiter=": ">
         <text variable="title" text-case="sentence"/>
-        <group delimiter=" ">
+        <choose>
+          <if type="patent">
+            <text variable="issue"/>
+          </if>
+        </choose>
+        <group delimiter="&#8195;">
           <choose>
             <if variable="container-title" type="chapter entry-dictionary entry-encyclopedia paper-conference" match="none">
               <text macro="volume"/>
@@ -82,6 +85,7 @@
           </choose>
           <choose>
             <if type="article article-journal" match="none">
+              <!-- Article numbers are rendered elsewhere. -->
               <text variable="number"/>
             </if>
           </choose>
@@ -97,7 +101,7 @@
           <choose>
             <if variable="event-date">
               <text variable="event-place"/>
-              <date variable="event-date" form="text"/>
+              <date variable="event-date" form="numeric"/>
             </if>
           </choose>
         </if>
@@ -125,10 +129,9 @@
       </if>
     </choose>
   </macro>
-  <!-- GB/T document and medium codes, such as [J] and [EB/OL]. -->
   <macro name="type-id">
     <choose>
-      <if type="article bill collection hearing legal_case legislation personal_communication regulation treaty" match="any">
+      <if type="article bill collection hearing legal_case personal_communication regulation treaty" match="any">
         <text value="A"/>
       </if>
       <else-if type="article-journal article-magazine periodical" match="any">
@@ -161,7 +164,7 @@
       <else-if type="software">
         <text value="CP"/>
       </else-if>
-      <else-if type="standard">
+      <else-if type="legislation standard" match="any">
         <text value="S"/>
       </else-if>
       <else-if type="thesis">
@@ -172,13 +175,18 @@
       </else>
     </choose>
   </macro>
+  <!-- An access date selects an online edition of a printed source. -->
   <macro name="medium-id">
     <choose>
       <if variable="medium">
         <text variable="medium"/>
       </if>
-      <else-if variable="URL DOI" match="any">
-        <text value="OL"/>
+      <else-if type="dataset post post-weblog software webpage" variable="accessed" match="any">
+        <choose>
+          <if variable="URL DOI" match="any">
+            <text value="OL"/>
+          </if>
+        </choose>
       </else-if>
     </choose>
   </macro>
@@ -202,9 +210,9 @@
       </substitute>
     </names>
   </macro>
-  <!-- Journal and proceedings titles use title case. -->
   <macro name="container-booklike">
-    <group delimiter=", ">
+    <group delimiter=". ">
+      <text macro="container-contributors"/>
       <choose>
         <if variable="container-title">
           <group delimiter=": ">
@@ -216,13 +224,26 @@
           <text variable="event-title" text-case="title"/>
         </else-if>
       </choose>
-      <choose>
-        <if type="paper-conference" variable="event-date" match="all">
-          <date variable="event-date" form="text"/>
-          <text variable="event-place"/>
-        </if>
-      </choose>
     </group>
+  </macro>
+  <!-- UESTC lists conference title, venue, year, and pages after a period. -->
+  <macro name="conference">
+    <group delimiter=": ">
+      <group delimiter=", ">
+        <text macro="container-booklike"/>
+        <text variable="event-place"/>
+        <choose>
+          <if variable="event-date">
+            <date variable="event-date" form="numeric" date-parts="year"/>
+          </if>
+          <else>
+            <text macro="issued-year"/>
+          </else>
+        </choose>
+      </group>
+      <text variable="page"/>
+    </group>
+    <text macro="accessed-date"/>
   </macro>
   <macro name="container-periodical">
     <choose>
@@ -249,6 +270,7 @@
     </choose>
     <text macro="accessed-date"/>
   </macro>
+  <!-- The Typst helper omits first editions. -->
   <macro name="edition">
     <choose>
       <if is-numeric="edition">
@@ -269,21 +291,28 @@
     </group>
     <text variable="issue" prefix="(" suffix=")"/>
   </macro>
-  <!-- Omit missing publication fields and their delimiters. -->
   <macro name="publisher">
     <choose>
       <if type="patent">
         <text macro="issued-date"/>
         <text macro="accessed-date"/>
       </if>
-      <else-if type="book chapter paper-conference periodical thesis" variable="archive archive-place publisher publisher-place page" match="any">
+      <else-if type="book chapter paper-conference periodical thesis" variable="archive archive-place publisher publisher-place authority page" match="any">
         <group delimiter=": ">
           <group delimiter=", ">
             <group delimiter=": ">
               <choose>
-                <if variable="publisher publisher-place" match="any">
+                <if variable="publisher publisher-place authority" match="any">
                   <text variable="publisher-place"/>
-                  <text variable="publisher"/>
+                  <choose>
+                    <if variable="publisher">
+                      <text variable="publisher"/>
+                    </if>
+                    <else>
+                      <!-- Typst exposes BibLaTeX institutions as authority. -->
+                      <text variable="authority"/>
+                    </else>
+                  </choose>
                 </if>
                 <else>
                   <text variable="archive-place"/>
@@ -298,7 +327,8 @@
         <text macro="accessed-date"/>
       </else-if>
       <else-if variable="URL DOI" match="any">
-        <text macro="issued-date" prefix="(" suffix=")"/>
+        <!-- Keep the supplied precision; a year alone is not an update date. -->
+        <text macro="issued-date"/>
         <text macro="accessed-date"/>
       </else-if>
       <else>
@@ -308,21 +338,11 @@
   </macro>
   <macro name="issued-year">
     <choose>
-      <if variable="issued">
-        <choose>
-          <if is-uncertain-date="issued">
-            <date variable="issued" form="numeric" date-parts="year" prefix="[" suffix="]"/>
-          </if>
-          <else>
-            <date variable="issued" form="numeric" date-parts="year"/>
-          </else>
-        </choose>
+      <if is-uncertain-date="issued">
+        <date variable="issued" form="numeric" date-parts="year" prefix="[" suffix="]"/>
       </if>
-      <else-if type="article-journal" variable="available-date" match="all">
-        <date variable="available-date" form="numeric" date-parts="year"/>
-      </else-if>
       <else>
-        <date variable="accessed" form="numeric" date-parts="year" prefix="[" suffix="]"/>
+        <date variable="issued" form="numeric" date-parts="year"/>
       </else>
     </choose>
   </macro>
@@ -332,17 +352,21 @@
   <macro name="accessed-date">
     <choose>
       <if variable="URL DOI" match="any">
-        <date variable="accessed" form="numeric" prefix="[" suffix="]"/>
+        <date variable="accessed" form="numeric" prefix=" [" suffix="]"/>
       </if>
     </choose>
   </macro>
+  <!-- Electronic URLs and DOIs; the Typst helper removes duplicate DOIs. -->
   <macro name="access">
-    <group delimiter=". ">
-      <text variable="URL"/>
-      <text variable="DOI" prefix="DOI:"/>
-    </group>
+    <choose>
+      <if type="dataset post post-weblog software webpage" variable="accessed" match="any">
+        <group delimiter=". ">
+          <text variable="URL"/>
+          <text variable="DOI" prefix="DOI: "/>
+        </group>
+      </if>
+    </choose>
   </macro>
-  <!-- Assemble fields by reference type. -->
   <macro name="entry-layout">
     <group delimiter=". ">
       <text macro="author"/>
@@ -356,24 +380,21 @@
           <text macro="title"/>
           <text macro="container-periodical"/>
         </else-if>
-        <else-if type="patent">
+        <else-if type="patent dataset post post-weblog software webpage" match="any">
           <text macro="title"/>
           <text macro="publisher"/>
         </else-if>
-        <else-if type="dataset post post-weblog software webpage" match="any">
+        <else-if type="paper-conference">
           <text macro="title"/>
-          <text macro="publisher"/>
+          <text macro="conference"/>
         </else-if>
-        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" variable="container-title" match="any">
+        <else-if type="chapter entry-dictionary entry-encyclopedia" variable="container-title" match="any">
           <group delimiter="//">
             <group delimiter=". ">
               <text macro="title"/>
               <text macro="secondary-contributors"/>
             </group>
-            <group delimiter=". ">
-              <text macro="container-contributors"/>
-              <text macro="container-booklike"/>
-            </group>
+            <text macro="container-booklike"/>
           </group>
           <text macro="edition"/>
           <text macro="publisher"/>
@@ -388,7 +409,6 @@
       <text macro="access"/>
     </group>
   </macro>
-  <!-- Superscript citations; consecutive numbers collapse into ranges. -->
   <citation collapse="citation-number" after-collapse-delimiter=",">
     <sort>
       <key variable="citation-number"/>
@@ -397,11 +417,10 @@
       <text variable="citation-number"/>
     </layout>
   </citation>
-  <!-- Keep three authors; align entry text after the bracketed number. -->
   <bibliography entry-spacing="0" et-al-min="4" et-al-use-first="3" second-field-align="flush">
-    <layout suffix=".">
+    <layout>
       <text variable="citation-number" prefix="[" suffix="]"/>
-      <text macro="entry-layout"/>
+      <text macro="entry-layout" suffix="."/>
     </layout>
   </bibliography>
 </style>

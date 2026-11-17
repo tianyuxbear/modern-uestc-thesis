@@ -26,3 +26,7 @@ rights holders. See assets/README.md.
 
 The citation style in utils/uestc.csl is licensed separately under CC BY-SA 3.0.
 Its attribution and license notice are included in that file.
+
+Bibliography localization in utils/bibliography.typ is adapted from
+modern-sjtu-thesis, Copyright (c) 2024-2026 SJTUG and tzhtaylor,
+under the same MIT License above.
