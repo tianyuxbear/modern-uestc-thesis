@@ -130,29 +130,40 @@
   }
   let x = if bachelor { 180.35pt } else { 212.69pt }
   let width = if bachelor { 283.4pt } else { 255.29pt }
-  for (i, (name, value)) in fields.enumerate() {
-    let y = if bachelor { 635.43pt + i * 26.43pt } else {
-      628.63pt + i * 28.88pt
+  context {
+    let y = if bachelor { 635.43pt } else { 628.63pt }
+    let step = if bachelor { 26.43pt } else { 28.88pt }
+    for (i, (name, value)) in fields.enumerate() {
+      let rows = wrap-lines(value, width, mixed-font(fonts), size: 16 * unit)
+      let last-y = y + (rows.len() - 1) * step
+      assert(
+        last-y < 805pt,
+        message: "The cover fields exceed the page; shorten school or major",
+      )
+      form-text(
+        if bachelor { 110.61pt } else { 137.9pt },
+        y,
+        73pt,
+        name,
+        size: (if i == 0 and config.degree == "professional" { 12 } else { 16 })
+          * unit,
+        weight: "bold",
+      )
+      for (j, row) in rows.enumerate() {
+        form-text(
+          x,
+          y + j * step,
+          width,
+          row,
+          size: 16 * unit,
+          weight: "bold",
+          alignment: center,
+        )
+      }
+      // Wrapped fields share one underline.
+      form-rule(x, last-y + if bachelor { 5.61pt } else { 4.92pt }, width)
+      y = last-y + step
     }
-    form-text(
-      if bachelor { 110.61pt } else { 137.9pt },
-      y,
-      73pt,
-      name,
-      size: (if i == 0 and config.degree == "professional" { 12 } else { 16 })
-        * unit,
-      weight: "bold",
-    )
-    form-text(
-      x,
-      y,
-      width,
-      value,
-      size: 16 * unit,
-      weight: "bold",
-      alignment: center,
-    )
-    form-rule(x, y + if bachelor { 5.61pt } else { 4.92pt }, width)
   }
   box(height: 225mm)
 }

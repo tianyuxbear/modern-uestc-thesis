@@ -4,7 +4,13 @@
 #import "utils/bibliography.typ": references
 #import "utils/listings.typ": listing
 #import "layouts/document.typ": document-layout
-#import "layouts/matter.typ": frontmatter, mainmatter, appendix, translation
+#import "layouts/matter.typ": (
+  frontmatter,
+  mainmatter,
+  appendix,
+  translation,
+  achievements,
+)
 #import "layouts/cover.typ": cover-page
 #import "layouts/anonymous.typ": anonymous-cover
 #import "pages/cover-zh.typ": chinese-cover
@@ -67,11 +73,7 @@
       body
     },
     achievements: body => if not anonymous {
-      heading(
-        level: 1,
-        numbering: none,
-      )[攻读#(config.labels.name)学位期间取得的成果]
-      body
+      achievements(config, body)
     },
     identity: (body, replacement: [（匿名评审中隐去）]) => if anonymous {
       replacement

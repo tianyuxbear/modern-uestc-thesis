@@ -29,7 +29,7 @@
   show regex("\\[[A-Z]{1,2}(/[A-Z]{2})?\\]"): it => [#text("\u{2060}")#box(it)]
   show regex("\\[[0-9]{4}-[0-9]{2}-[0-9]{2}\\]"): box
   // CSL cannot compare edition values or detect a DOI already in the URL.
-  show regex("\\. (第\\s*)?1\\s*版"): none
+  show regex("\\. (第\\s*)?1(st)?\\s*版"): none
   let content-text = plain-text(entry)
   let links = entry-links(entry)
   let duplicate = if content-text.contains(". DOI:") {
@@ -59,7 +59,7 @@
     show regex("等[.,]?\\s*译\\.?"): [et al., trans.]
     show regex("等\\.?"): [et al.]
     show regex("译\\.?"): [trans.]
-    show regex("(第\\s*)?[0-9]+\\s*[版本]\\.?"): it => {
+    show regex("(第\\s*)?[0-9]+(st|nd|rd|th)?\\s*[版本]\\.?"): it => {
       let n = int(it.text.match(regex("[0-9]+")).text)
       let suffix = if calc.rem(n, 100) in range(11, 14) { "th" } else {
         ("1": "st", "2": "nd", "3": "rd").at(

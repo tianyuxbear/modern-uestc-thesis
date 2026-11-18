@@ -81,6 +81,24 @@
   local-headings(body)
 }
 
+#let achievements(config, body) = {
+  heading(
+    level: 1,
+    numbering: none,
+  )[攻读#(config.labels.name)学位期间取得的成果]
+  set heading(
+    numbering: (..nums) => nums.pos().slice(1).map(str).join("."),
+    outlined: false,
+  )
+  set text(
+    size: if config.doctype == "bachelor" {
+      12 * typography(config).unit
+    } else { 10.5pt },
+  )
+  set enum(numbering: "[1]", indent: 0pt, body-indent: 0.5em)
+  local-headings(body)
+}
+
 #let translation(body, original: false) = {
   let title = if original { [外文资料原文] } else { [外文资料译文] }
   heading(
