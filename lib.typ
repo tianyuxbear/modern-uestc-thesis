@@ -31,9 +31,9 @@
     doc: document-layout.with(config, fonts, bibliography-style),
     cover: () => {
       if anonymous {
-        cover-page(config, anonymous-cover(config))
+        cover-page(config, anonymous-cover(config), bookmark: [封面])
       } else {
-        cover-page(config, chinese-cover(config, fonts))
+        cover-page(config, chinese-cover(config, fonts), bookmark: [封面])
         if doctype != "bachelor" {
           cover-page(config, chinese-title(config, fonts))
           cover-page(config, english-title(config, fonts))
