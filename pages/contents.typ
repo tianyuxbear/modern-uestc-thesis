@@ -8,7 +8,7 @@
     outlined: false,
     bookmarked: true,
     supplement: [目录],
-  )[目#h(6 * texpt)录]
+  )[目录]
   set par(first-line-indent: 0pt, leading: 0pt, spacing: 0pt)
   outline(
     title: none,

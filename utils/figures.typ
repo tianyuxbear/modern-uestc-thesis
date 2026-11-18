@@ -72,9 +72,9 @@
   set table(
     stroke: none,
     inset: if doctype == "bachelor" { (x: 6 * texpt, y: 2.05 * texpt) } else {
-      (x: 8pt, y: 5pt)
+      (x: 8pt, y: 3pt)
     },
-    align: center,
+    align: center + horizon,
   )
   let outer = if doctype == "bachelor" { 0.9 * texpt } else { 1.5pt }
   let inner = if doctype == "bachelor" { 0.5 * texpt } else { 0.75pt }

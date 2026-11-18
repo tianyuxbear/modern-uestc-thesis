@@ -2,13 +2,14 @@
 #import "../layouts/matter.typ": front-break
 
 #let abstract-page(config, body, keywords: (), english: false) = {
+  let title = if english { [ABSTRACT] } else { [摘要] }
   heading(
     level: 1,
     numbering: none,
     outlined: false,
     bookmarked: true,
-    supplement: if english { [ABSTRACT] } else { [摘要] },
-    if english { [ABSTRACT] } else { [摘　要] },
+    supplement: title,
+    title,
   )
   set text(lang: if english { "en" } else { "zh" })
   body

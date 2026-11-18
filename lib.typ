@@ -69,7 +69,7 @@
     translation: translation,
     translation-original: translation.with(original: true),
     acknowledgements: body => if not anonymous {
-      heading(level: 1, numbering: none)[致　谢]
+      heading(level: 1, numbering: none)[致谢]
       body
     },
     achievements: body => if not anonymous {

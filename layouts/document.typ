@@ -56,7 +56,16 @@
       bottom-edge: -metrics.bottom,
       weight: if it.supplement == [ABSTRACT] { "bold" } else { "regular" },
     )
-    let rendered = if it.numbering == none { it.body } else {
+    let title = it.body
+    // Keep visual spacing out of navigation and running heads.
+    if (
+      it.level == 1
+        and it.numbering == none
+        and title in ([摘要], [目录], [致谢])
+    ) {
+      title = title.text.clusters().join(h(1em))
+    }
+    let rendered = if it.numbering == none { title } else {
       context {
         let number = numbering(
           it.numbering,
@@ -129,6 +138,7 @@
   show table: set text(size: 10.5 * unit, top-edge: 0.8em, bottom-edge: -0.2em)
   show table: set par(
     first-line-indent: 0pt,
+    justify: false,
     leading: if graduate { 2.1pt } else { (12.6 * 1.391 - 10.5) * unit },
     spacing: 0pt,
   )
