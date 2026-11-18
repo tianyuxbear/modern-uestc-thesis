@@ -13,8 +13,8 @@
 无需 LaTeX 或额外的 Typst 包。
 
 ```sh
-git clone https://github.com/tianyuxbear/uestc-thesis-typst.git
-cd uestc-thesis-typst
+git clone https://github.com/tianyuxbear/modern-uestc-thesis.git
+cd modern-uestc-thesis
 typst compile --root . template/thesis.typ
 ```
 
