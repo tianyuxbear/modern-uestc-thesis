@@ -15,7 +15,7 @@
   font-set: sys.inputs.at(
     "font-set",
     default: "standard",
-  ), // standard | preview
+  ), // standard（正式提交） | preview（开源字体预览，适合 Web App / CI）
   bibliography-style: sys.inputs.at("bibliography-style", default: "uestc"),
   // 以下身份信息均为虚构，请在写作时替换。
   info: (
@@ -63,14 +63,14 @@
 
 #(thesis.frontmatter)[
   #(thesis.abstract)(keywords: ("学位论文", "Typst", "模板使用", "自动编号"))[
-    本文是一份以学位论文形式编排的模板使用指南。读者可以同时阅读生成的 PDF 和对应源文件，了解如何使用 modern-uestc-thesis 完成论文配置、内容写作与编译。示例覆盖本科、学术硕士与博士、专业硕士与博士的配置方式，并说明盲审和双面打印模式的使用方法。
+    本文是一份以学位论文形式编排的模板使用指南。读者可以同时阅读生成的 PDF 和对应源文件，了解如何使用 uestc-thesis-pass 完成论文配置、内容写作与编译。示例覆盖本科、学术硕士与博士、专业硕士与博士的配置方式，并说明盲审和双面打印模式的使用方法。
 
     正文按照实际写作流程组织：首先介绍文件分工、学位选择和封面信息，然后说明论文结构、标题、段落、列表与脚注，接着演示双语图表、数学公式、交叉引用和参考文献，最后给出编译检查与提交步骤。附录补充独立编号示例和常用接口速查。文中的身份信息与示例数据均用于展示排版，使用时应替换为论文的真实内容。
   ]
   #(thesis.abstract-en)(
     keywords: ("Thesis", "Typst", "Template Guide", "Automatic Numbering"),
   )[
-    This document is a user guide presented in the form of a thesis. By reading the compiled PDF alongside its source, readers can learn how to configure, write, and compile a document with modern-uestc-thesis. The guide covers undergraduate theses, academic and professional master's theses, and doctoral dissertations, together with anonymous review and double-sided printing.
+    This document is a user guide presented in the form of a thesis. By reading the compiled PDF alongside its source, readers can learn how to configure, write, and compile a document with uestc-thesis-pass. The guide covers undergraduate theses, academic and professional master's theses, and doctoral dissertations, together with anonymous review and double-sided printing.
 
     The chapters follow a writing workflow: project files, degree selection, and cover information come first, followed by document structure and basic typesetting. Worked examples demonstrate bilingual figures and tables, equations, cross-references, footnotes, and bibliography entries. The final chapter provides compilation and submission checks, while the appendices illustrate separate numbering and summarize the public interface. Personal details and sample data are illustrative and should be replaced before submission.
   ]
@@ -87,15 +87,15 @@
   本示例既是论文起点，也是一份使用说明：正文解释用途，代码给出写法，图表和公式展示效果。建议对照 PDF 与源文件阅读。初次接触 Typst 可先阅读#link("https://typst-doc-cn.github.io/guide/word.html")[《面向 Word 用户的 Typst 快速入门向导》]。
 
   日常写作主要涉及三个位置：
-  - `template/thesis.typ`：配置、封面信息和论文正文。
-  - `template/ref.bib`：参考文献条目。
-  - `template/figures/`：论文插图。
+  - `thesis.typ`：配置、封面信息和论文正文。
+  - `ref.bib`：参考文献条目。
+  - `figures/`：论文插图。
 
-  在仓库根目录编译，输出为 `template/thesis.pdf`；`--root .` 允许访问仓库内的模板和素材。
+  通过 Typst Universe 初始化项目后，在项目根目录直接编译，输出为 `thesis.pdf`：
   ```sh
-  typst compile --root . template/thesis.typ
+  typst compile thesis.typ
   ```
-  将 `compile` 改为 `watch` 可在保存后自动编译。正式写作时，保留开头的配置与页面调用，逐章替换示例内容。
+  若从源码仓库根目录编译，请运行 `typst compile --root . template/thesis.typ`（`--root .` 允许访问仓库内的模板和素材）。将 `compile` 改为 `watch` 可在保存后自动编译。正式写作时，保留开头的配置与页面调用，逐章替换示例内容。
 
   == 选择论文类型
   `doctype` 决定本科、硕士或博士层次，`degree` 决定学术或专业学位。配置组合见 @tab:degrees；示例默认采用学术硕士。
@@ -142,7 +142,7 @@
 
   请先安装所需字体，或用 `--font-path` 指定字体文件所在目录。跨平台复现排版时，应使用相同版本的字体文件。
   ```sh
-  typst compile --root . --font-path /path/to/fonts template/thesis.typ
+  typst compile --font-path /path/to/fonts thesis.typ
   ```
 
   缺少指定字体时，可用 `--input font-set=preview` 预览。该模式使用开源替代字体，供 CI 和日常预览使用；正式提交应切回 `standard` 并补齐字体。
