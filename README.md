@@ -217,7 +217,7 @@ typst compile --input font-set=preview thesis.typ
 
 ## 写作指南
 
-初次使用 Typst 可阅读[面向 Word 用户的 Typst 快速入门向导](https://typst-doc-cn.github.io/guide/word.html)。完整示例参见 [template/thesis.typ](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/template/thesis.typ)。
+初次使用 Typst 可阅读[面向 Word 用户的 Typst 快速入门向导](https://typst-doc-cn.github.io/guide/word.html)。完整示例参见 [template/thesis.typ](template/thesis.typ)。
 
 ### 文档结构
 
@@ -381,8 +381,9 @@ template/        论文示例与用户内容
 
 ## 许可（License）
 
-- **代码**：采用 [MIT 许可](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/LICENSE)。
-- **引用样式**：[utils/uestc.csl](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/utils/uestc.csl) 改编自 [modern-sjtu-thesis 的 GB/T 7714 样式](https://github.com/sjtug/modern-sjtu-thesis/blob/main/utils/shanghai-jiao-tong-university.csl)，保留原作者署名，沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 许可。
-- **校徽与书法校名**：`assets/uestc-logo.pdf` 和 `assets/uestc-banner.pdf` 的著作权与商标权归电子科技大学及相关权利人所有，**不适用 MIT 许可**，仅限用于学位论文排版等学术、非商业用途，详见 [assets/README.md](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/assets/README.md)。
+- **模板代码**：采用 [MIT 许可](LICENSE)。
+- **示例脚手架（`template/`）**：采用 [MIT-0（无署名许可）](https://spdx.org/licenses/MIT-0.html)，使用者可自由修改并分发基于该目录生成的学位论文，无需署名或附带许可证文本。
+- **引用样式**：[utils/uestc.csl](utils/uestc.csl) 改编自 [modern-sjtu-thesis 的 GB/T 7714 样式](https://github.com/sjtug/modern-sjtu-thesis/blob/main/utils/shanghai-jiao-tong-university.csl)，保留原作者署名，沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 许可。
+- **校徽与书法校名**：`assets/uestc-logo.pdf` 和 `assets/uestc-banner.pdf` 的著作权与商标权归电子科技大学及相关权利人所有，**不适用 MIT 许可**，仅限用于学位论文排版等学术、非商业用途，详见 [assets/README.md](assets/README.md)。
 
-The Typst template source code is licensed under the [MIT License](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/LICENSE). The citation style in [utils/uestc.csl](https://github.com/tianyuxbear/uestc-thesis-pass/blob/master/utils/uestc.csl) is licensed separately under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The university emblem (`assets/uestc-logo.pdf`) and calligraphic name (`assets/uestc-banner.pdf`) are excluded from the MIT License; their copyright and trademark rights remain with the University of Electronic Science and Technology of China and respective rights holders, and they may only be used for academic, non-commercial thesis typesetting in accordance with university policies.
+The Typst template source code is licensed under the [MIT License](LICENSE), and the starter files in `template/` are licensed under [MIT-0](https://spdx.org/licenses/MIT-0.html) so users can freely modify and distribute their theses without restriction. The citation style in [utils/uestc.csl](utils/uestc.csl) is licensed separately under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The university emblem (`assets/uestc-logo.pdf`) and calligraphic name (`assets/uestc-banner.pdf`) are excluded from the MIT License; their copyright and trademark rights remain with the University of Electronic Science and Technology of China and respective rights holders, and they may only be used for academic, non-commercial thesis typesetting in accordance with university policies.

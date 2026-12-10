@@ -24,6 +24,10 @@ The university emblem and calligraphic name in assets/ are excluded from this
 license. Their copyright and trademark rights belong to their respective
 rights holders. See assets/README.md.
 
+The starter files in template/ are licensed under MIT-0 (MIT No Attribution)
+so users may freely modify and distribute their theses without attribution or
+including this license notice.
+
 The citation style in utils/uestc.csl is licensed separately under CC BY-SA 3.0.
 Its attribution and license notice are included in that file.
 
