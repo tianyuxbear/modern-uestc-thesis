@@ -1,15 +1,15 @@
 [package]
-name = "modern-uestc-thesis"
+name = "uestc-thesis-pass"
 version = "0.1.0"
 entrypoint = "lib.typ"
-authors = ["Tianyu Xiong"]
+authors = ["Tianyu Xiong <@tianyuxbear>"]
 license = "MIT AND CC-BY-SA-3.0"
-description = "A thesis template for the University of Electronic Science and Technology of China."
-repository = "https://github.com/tianyuxbear/modern-uestc-thesis"
-keywords = ["UESTC", "thesis", "dissertation"]
+description = "电子科技大学学位论文模板。A thesis template for the University of Electronic Science and Technology of China."
+repository = "https://github.com/tianyuxbear/uestc-thesis-pass"
+keywords = ["UESTC", "电子科技大学", "thesis", "dissertation", "template"]
 categories = ["thesis"]
 compiler = "0.15.0"
-exclude = ["build", ".git", ".github"]
+exclude = ["build", ".git", ".github", ".gitignore", ".gitattributes"]
 
 [template]
 path = "template"
